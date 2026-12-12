@@ -1,36 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Weather Now</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="effects.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <main class="app">
-    <h1>Weather Now</h1>
-
-    <div class="search">
-      <input type="text" id="cityInput" placeholder="Enter a city, e.g. Jorhat" aria-label="City name" autocomplete="off">
-      <button id="searchBtn" type="button">Get weather</button>
+  <header>
+    <h1><span id="logo"></span>Weather Now</h1>
+    <form role="search">
+      <button aria-label="Search city" data-icon="search"></button>
+      <input type="search" placeholder="Search for a city" aria-label="City name" autocomplete="off" required maxlength="100">
+    </form>
+    <button id="locate" title="Use my location" aria-label="Use my location" data-icon="locate"></button>
+    <div id="units" role="group" aria-label="Temperature units">
+      <button aria-pressed="true">°C</button><button aria-pressed="false">°F</button>
     </div>
-
-    <p id="message" class="message" role="status">Type a city name to see its current weather.</p>
-
-    <section id="result" class="result" hidden>
-      <p class="place" id="place"></p>
-      <p class="temp"><span id="temp"></span><sup>°C</sup></p>
-      <p class="condition" id="condition"></p>
-
-      <dl class="details">
-        <div><dt>Feels like</dt><dd id="feels"></dd></div>
-        <div><dt>Humidity</dt><dd id="humidity"></dd></div>
-        <div><dt>Wind</dt><dd id="wind"></dd></div>
-        <div><dt>Rain now</dt><dd id="rain"></dd></div>
-      </dl>
+  </header>
+  <div id="message" role="status"></div>
+  <main hidden>
+    <section id="hero" aria-label="Current conditions">
+      <canvas aria-hidden="true"></canvas>
+      <div id="summary">
+        <h2><span data-icon="pin"></span><span id="place"></span></h2>
+        <p id="date"></p>
+        <div id="temperature"></div>
+        <div id="condition"></div>
+        <p id="range"></p>
+      </div>
     </section>
+    <section id="week">
+      <h2><span data-icon="calendar"></span>7-day forecast</h2>
+      <div id="days"></div>
+    </section>
+    <section id="hourly">
+      <h2><span data-icon="clock"></span>Hourly forecast
+        <button data-icon="left" aria-label="Earlier hours"></button>
+        <button data-icon="right" aria-label="Later hours"></button>
+      </h2>
+      <div id="hours" tabindex="0" aria-label="Next 24 hours"></div>
+    </section>
+    <section id="details" aria-label="Weather details"></section>
   </main>
-
-  <script src="script.js"></script>
+  <footer>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a></footer>
 </body>
 </html>
